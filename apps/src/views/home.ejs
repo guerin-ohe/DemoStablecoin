@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+</head>
+<body>
+  <h1>Adress dashboard</h1>
+  
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>Ether.js version</td>
+          <td><%= etherjs_version %></td>
+        </tr>
+    </tbody>
+  </table>
+
+  <br />
+  <p>Balance and actions:</p>
+  <br />
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Adress</th>
+        <th>ETH Balance</th>
+        <th><a href="/stablecoin"><%= erc20_symbol %></a> Balance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% adressAndBalanceList.forEach(([adress, eth_balance, erc20_balance]) => { %>
+        <tr>
+          <td><a href="/erc20TransfertEvent?address=<%= adress %>"><%= adress %></a></td>
+          <td><%= eth_balance %></td>
+          <td><%= erc20_balance %></td>
+          <td><p><a href="/mint?to=<%= adress %>">Deposit</a> - <a href="/transfert?from=<%= adress %>">Transfert</a></p></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+</body>
+</html>
