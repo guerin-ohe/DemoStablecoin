@@ -65,6 +65,7 @@ class StablecoinWrapper {
                 console.log('Transaction réussie:', receipt);
         } catch (error) {
                 console.error('Erreur lors de l appel à la méthode pause:', error);
+                throw error;
         }
     }
 
@@ -75,27 +76,32 @@ class StablecoinWrapper {
                 console.log('Transaction réussie:', receipt);
         } catch (error) {
                 console.error('Erreur lors de l appel à la méthode unpause:', error);
+                throw error;
         }
     }
 
     async deposit(to: string, amount: number) {
         try {
-                const tx = await this.contract.mint(to, amount);
+                //const tx = await this.contract.mint(to, amount);
+                const tx = await this.contract.deposit(to, amount);
                 const receipt = await tx.wait();
                 console.log('Transaction réussie:', receipt);
         } catch (error) {
                 console.error('Erreur lors de l appel à la méthode mint:', error);
+                throw error;
         }
     }
 
     // burnFrom(address account, uint256 amount)
     async withdraw(from: string, amount: number) {
         try {
-                const tx = await this.contract.burnFrom(from, amount);
+                //const tx = await this.contract.burnFrom(from, amount);
+                const tx = await this.contract.withdraw(from, amount);
                 const receipt = await tx.wait();
                 console.log('Transaction réussie:', receipt);
         } catch (error) {
                 console.error('Erreur lors de l appel à la méthode burn:', error);
+                throw error;
         }
     }
 

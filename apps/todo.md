@@ -47,4 +47,4 @@
 10. améliorer le rendu - ok
 
 11. reorganiser projet pour avoir contrat et ihm dans la même arborescente - ok
-12. archiver dans git
+12. archiver dans github - ok

@@ -108,8 +108,8 @@ export const submitBurn = async (req: Request, res: Response) => {
   const amount = formData.amount;
 
   // burn amount token for adress
-  //const stablecoin = await getStablecoinContractFromAdress(stablecoinOwnerAddress);
-  const stablecoin = await getStablecoinContractFromAdress(to);
+  const stablecoin = await getStablecoinContractFromAdress(stablecoinOwnerAddress);
+  //const stablecoin = await getStablecoinContractFromAdress(to);
   await stablecoin.withdraw(to, amount);
 
   // redirect to stablecoin
