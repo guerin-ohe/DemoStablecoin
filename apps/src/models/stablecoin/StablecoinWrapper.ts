@@ -80,6 +80,32 @@ class StablecoinWrapper {
         }
     }
 
+    async isFrozen(account: string): Promise<boolean> {
+        return await this.contract.isFrozen(account);    
+    }
+
+    async freeze(account: string) {
+        try {
+                const tx = await this.contract.freeze(account);
+                const receipt = await tx.wait();
+                console.log('Transaction réussie:', receipt);
+        } catch (error) {
+                console.error('Erreur lors de l appel à la méthode freeze:', error);
+                throw error;
+        }
+    }
+
+    async unfreeze(account: string) {
+        try {
+                const tx = await this.contract.unfreeze(account);
+                const receipt = await tx.wait();
+                console.log('Transaction réussie:', receipt);
+        } catch (error) {
+                console.error('Erreur lors de l appel à la méthode unfreeze:', error);
+                throw error;
+        }
+    }
+
     async deposit(to: string, amount: number) {
         try {
                 //const tx = await this.contract.mint(to, amount);

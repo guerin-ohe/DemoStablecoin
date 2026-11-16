@@ -31,7 +31,7 @@ contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
         address from,
         address to,
         uint256 value
-    ) internal override(ERC20, ERC20Pausable) {
+    ) internal virtual override(ERC20, ERC20Pausable) {
         super._update(from, to, value);
     }
 
