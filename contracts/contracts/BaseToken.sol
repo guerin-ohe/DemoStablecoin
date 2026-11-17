@@ -13,6 +13,8 @@ contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
    mapping(address => bool) public minters;
 
    event MinterSet(address indexed account, bool allowed);
+   event Deposit(address to, uint256 amount);
+   event Withdraw(address from, uint256 amount);
 
    constructor(
        string memory name_,
@@ -57,9 +59,11 @@ contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
     // deposit/wirhdraw
     function deposit(address to, uint256 amount) external onlyMinter {
        _mint(to, amount);
+       emit Deposit(to, amount);
     }
 
     function withdraw(address from, uint256 amount) external onlyMinter {
        _burn(from, amount);
+       emit Withdraw(from, amount);
     }
 }
