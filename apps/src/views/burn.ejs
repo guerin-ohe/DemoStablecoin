@@ -44,7 +44,7 @@
                 const data = await response.json();
                 if (data.success) {
                     // Redirection côté client vers /home
-                    window.location.href = '/stablecoin';
+                    window.location.href = '/home';
                 } else {
                     alert(data.message || 'Burn fail !');
                 }

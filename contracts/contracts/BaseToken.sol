@@ -10,22 +10,16 @@ import { ERC20Pausable } from "@openzeppelin/contracts/token/ERC20/extensions/ER
 // ajouter burnable et pausable ?
 
 contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
-   mapping(address => bool) public minters;
 
-   event MinterSet(address indexed account, bool allowed);
+   // events 
    event Deposit(address to, uint256 amount);
    event Withdraw(address from, uint256 amount);
 
+   // constructor
    constructor(
        string memory name_,
        string memory symbol_
-   ) ERC20(name_, symbol_) Ownable(msg.sender) {
-        minters[msg.sender] = true; 
-   }
-
-   modifier onlyMinter() {
-       require(minters[msg.sender], "Not minter");
-       _;
+   ) ERC20(name_, symbol_) Ownable(msg.sender) { 
    }
 
     // update
@@ -35,16 +29,6 @@ contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
         uint256 value
     ) internal virtual override(ERC20, ERC20Pausable) {
         super._update(from, to, value);
-    }
-
-    // setMinter
-    function setMinter(address account, bool allowed) external onlyOwner {
-       minters[account] = allowed;
-       emit MinterSet(account, allowed);
-    }
-
-    function checkMint(address account) public view returns(bool) {
-        return minters[account];
     }
 
     // pausable
@@ -57,12 +41,12 @@ contract BaseToken is ERC20, Ownable, ERC20Burnable, ERC20Pausable {
     }
 
     // deposit/wirhdraw
-    function deposit(address to, uint256 amount) external onlyMinter {
+    function deposit(address to, uint256 amount) external onlyOwner {
        _mint(to, amount);
        emit Deposit(to, amount);
     }
 
-    function withdraw(address from, uint256 amount) external onlyMinter {
+    function withdraw(address from, uint256 amount) external onlyOwner {
        _burn(from, amount);
        emit Withdraw(from, amount);
     }

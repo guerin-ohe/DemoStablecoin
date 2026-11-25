@@ -19,12 +19,12 @@ contract Stablecoin is BaseToken {
 
     // freeze/unfreeze
     //
-    function freeze(address account) external onlyMinter() {
+    function freeze(address account) external onlyOwner() {
         _frozen[account] = true;
         emit AddressFrozen(account, true);
     }
 
-    function unfreeze(address account) external onlyMinter() {
+    function unfreeze(address account) external onlyOwner() {
         _frozen[account] = false;
         emit AddressFrozen(account, false);
     }
