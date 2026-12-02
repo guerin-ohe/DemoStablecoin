@@ -3,6 +3,7 @@ pragma solidity ^0.8.20;
 
 import { BaseToken } from "contracts/BaseToken.sol";
 
+// Stablecoin : simple stablecoin implementation 
 contract Stablecoin is BaseToken {
 
     // blacklisted address
@@ -16,19 +17,23 @@ contract Stablecoin is BaseToken {
        string memory name_,
        string memory symbol_
     ) BaseToken(name_, symbol_) { }
-
+    
     // freeze/unfreeze
     //
+
+    // freeze
     function freeze(address account) external onlyOwner() {
         _frozen[account] = true;
         emit AddressFrozen(account, true);
     }
 
+    // unfreeze
     function unfreeze(address account) external onlyOwner() {
         _frozen[account] = false;
         emit AddressFrozen(account, false);
     }
 
+    // isFrozen
     function isFrozen(address account) external view returns (bool) {
         return _frozen[account];
     }
